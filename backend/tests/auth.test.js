@@ -12,4 +12,16 @@ describe("Auth API", () => {
 
     expect(res.statusCode).toBe(201);
   });
+
+  it("should login and return a JWT token", async () => {
+    const res = await request(app)
+      .post("/api/auth/login")
+      .send({
+        email: "test@test.com",
+        password: "123456"
+      });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.token).toBeDefined();
+  });
 });
