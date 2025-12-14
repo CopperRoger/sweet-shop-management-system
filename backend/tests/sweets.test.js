@@ -26,3 +26,12 @@ describe("Sweets API", () => {
     });
   });
 });
+it("should decrement quantity on purchase", async () => {
+  const purchaseRes = await request(app)
+    .post("/api/sweets/1/purchase");
+
+  expect(purchaseRes.statusCode).toBe(200);
+
+  const listRes = await request(app).get("/api/sweets");
+  expect(listRes.body[0].quantity).toBe(4);
+});

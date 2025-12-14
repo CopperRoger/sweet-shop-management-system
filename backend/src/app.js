@@ -32,4 +32,14 @@ app.get("/api/sweets", (req, res) => {
   res.status(200).json(sweets);
 });
 
+app.post("/api/sweets/:id/purchase", (req, res) => {
+  const sweet = sweets.find(s => s.id === Number(req.params.id));
+  if (!sweet || sweet.quantity <= 0) {
+    return res.status(400).json({ error: "Out of stock" });
+  }
+  sweet.quantity -= 1;
+  res.sendStatus(200);
+});
+
+
 module.exports = app;
