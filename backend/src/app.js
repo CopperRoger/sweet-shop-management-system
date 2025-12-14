@@ -59,6 +59,10 @@ app.get("/api/sweets/search", (req, res) => {
 
   res.status(200).json(results);
 });
+app.delete("/api/sweets/:id", (req, res) => {
+  sweets = sweets.filter(s => s.id !== Number(req.params.id));
+  res.sendStatus(200);
+});
 
 
 module.exports = app;

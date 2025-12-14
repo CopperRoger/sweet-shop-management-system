@@ -44,3 +44,12 @@ it("should search sweets by name", async () => {
   expect(res.body.length).toBe(1);
   expect(res.body[0].name).toBe("Ladoo");
 });
+it("should delete a sweet", async () => {
+  const res = await request(app)
+    .delete("/api/sweets/1");
+
+  expect(res.statusCode).toBe(200);
+
+  const listRes = await request(app).get("/api/sweets");
+  expect(listRes.body.length).toBe(0);
+});
