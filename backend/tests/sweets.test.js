@@ -35,3 +35,12 @@ it("should decrement quantity on purchase", async () => {
   const listRes = await request(app).get("/api/sweets");
   expect(listRes.body[0].quantity).toBe(4);
 });
+it("should search sweets by name", async () => {
+  const res = await request(app)
+    .get("/api/sweets/search")
+    .query({ name: "Ladoo" });
+
+  expect(res.statusCode).toBe(200);
+  expect(res.body.length).toBe(1);
+  expect(res.body[0].name).toBe("Ladoo");
+});

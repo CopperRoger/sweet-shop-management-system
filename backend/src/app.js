@@ -40,6 +40,25 @@ app.post("/api/sweets/:id/purchase", (req, res) => {
   sweet.quantity -= 1;
   res.sendStatus(200);
 });
+app.get("/api/sweets/search", (req, res) => {
+  const { name, category } = req.query;
+
+  let results = sweets;
+
+  if (name) {
+    results = results.filter(s =>
+      s.name.toLowerCase().includes(name.toLowerCase())
+    );
+  }
+
+  if (category) {
+    results = results.filter(s =>
+      s.category.toLowerCase() === category.toLowerCase()
+    );
+  }
+
+  res.status(200).json(results);
+});
 
 
 module.exports = app;
